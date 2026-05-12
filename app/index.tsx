@@ -9,6 +9,8 @@ export default function Index() {
     const { height, width } = useWindowDimensions();
     const [isDark, setIsDark] = useState(colorScheme === 'dark');
     const [searchQuery, setSearchQuery] = useState('');
+    const [newNote,setNewNote] = useState(false)
+
 
     const colors = {
     dark: {
@@ -87,18 +89,18 @@ export default function Index() {
   ];
 
   return (
-    <SafeAreaView style={styles.body}>
+    <SafeAreaView style={[styles.body, { backgroundColor: theme.background }]}>
       
       //Header
       <View style={styles.header}>
           //Leftside
           <View style={styles.headerLeft}>
-            <Text style={styles.greeting}>Welcome Back</Text>
-            <Text style={styles.title}>Your Notes</Text>
+            <Text style={[styles.greeting, {color: theme.textTertiary}]}>Welcome Back</Text>
+            <Text style={[styles.title, {color: theme.text}]}>Your Notes</Text>
           </View>
 
           //Right side-toggle-theme
-          <Pressable style={styles.toggleBtn} onPress={()=>setIsDark(!isDark)}>
+          <Pressable style={[styles.toggleBtn, {backgroundColor: theme.surface}]} onPress={()=>setIsDark(!isDark)}>
             <Ionicons 
               name={isDark ? "moon" : "sunny"} 
               size={20} 
@@ -109,10 +111,10 @@ export default function Index() {
       </View>
 
       //Search
-      <View style={styles.searchContainer}>
+      <View style={[styles.searchContainer, {backgroundColor: theme.surface, borderColor: theme.border}]}>
         <Ionicons name="search" size={18} color={theme.textTertiary} />
         <TextInput 
-          style={styles.searchInput}
+          style={[styles.searchInput, {color: theme.text}]}
           placeholder='Search notes..'
           placeholderTextColor={theme.textTertiary}
           value={searchQuery}
@@ -128,23 +130,23 @@ export default function Index() {
         showsVerticalScrollIndicator={false}
         renderItem={({item}) => (
           <Pressable 
-            style={styles.noteCard}
+            style={[styles.noteCard, {backgroundColor: theme.card, borderColor: theme.border}]}
           >
             //Leftside Content
             <View style={styles.noteDetails}>
-              <Text style={styles.noteTitle}>{item.title}</Text>
-              <Text style={styles.noteDescPreview}>{item.description}</Text>
+              <Text style={[styles.noteTitle, {color: theme.text}]}>{item.title}</Text>
+              <Text style={[styles.noteDescPreview, {color: theme.textSecondary}]}  numberOfLines={2}>{item.description}</Text>
 
               <View style={styles.noteFooter}>
                 <View style={styles.footerItem}>
                     <Ionicons name="calendar-outline" size={13} color={theme.textTertiary} />
-                    <Text style={styles.footerItemText}>
+                    <Text style={[styles.footerItemText, {color: theme.textTertiary}]}>
                       {item.date}
                     </Text>
                 </View>
                 <View style={styles.footerItem}>
                    <Ionicons name="time-outline" size={13} color={theme.textTertiary} />
-                  <Text style={styles.footerItemText}>
+                  <Text style={[styles.footerItemText, {color: theme.textTertiary}]}>
                     {item.time}
                   </Text>
                 </View>
@@ -168,21 +170,97 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
-  body:{},
-  header:{},
-  headerLeft:{},
-  greeting:{},
-  title:{},
-  toggleBtn:{},
-  searchContainer:{},
-  searchInput:{},
-  listContent:{},
-  noteCard:{},
-  noteDetails:{},
-  noteTitle:{},
-  noteDescPreview:{},
-  noteFooter:{},
-  footerItem:{},
-  footerItemText:{},
-  noteImage:{},
+  body:{
+    flex: 1,
+    backgroundColor: '#ffffff',
+    paddingHorizontal: 12,
+  },
+  header:{
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 24,
+    marginTop: 12,
+  },
+  headerLeft:{
+    flex: 1,
+  },
+  greeting:{
+    fontSize: 14,
+    color: '#8f8f8f',
+    marginBottom: 4,
+    fontWeight: '400',
+  },
+  title:{
+    fontSize: 28,
+    fontWeight: '700',
+    color: '#000000',
+  },
+  toggleBtn:{
+    padding: 8,
+    borderRadius: 8,
+    backgroundColor: '#f5f5f5',
+  },
+  searchContainer:{
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f5f5f5',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    marginBottom: 20,
+    height: 44,
+  },
+  searchInput:{
+    flex: 1,
+    marginLeft: 8,
+    fontSize: 16,
+    color: '#000000',
+  },
+  listContent:{
+    paddingBottom: 20,
+  },
+  noteCard:{
+    flexDirection: 'row',
+    backgroundColor: '#fafafa',
+    borderRadius: 12,
+    marginBottom: 12,
+    padding: 12,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#e0e0e0',
+  },
+  noteDetails:{
+    flex: 1,
+    marginRight: 12,
+  },
+  noteTitle:{
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#000000',
+    marginBottom: 6,
+  },
+  noteDescPreview:{
+    fontSize: 13,
+    color: '#4f4f4f',
+    marginBottom: 8,
+    lineHeight: 18,
+  },
+  noteFooter:{
+    flexDirection: 'row',
+    gap: 12,
+  },
+  footerItem:{
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  footerItemText:{
+    fontSize: 12,
+    color: '#8f8f8f',
+  },
+  noteImage:{
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+  },
 })
