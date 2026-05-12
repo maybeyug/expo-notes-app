@@ -1,15 +1,21 @@
 import { useState } from 'react';
-import { FlatList, Image, Pressable, StyleSheet, Text, TextInput, useColorScheme, useWindowDimensions, View } from 'react-native';
+import { FlatList, Image, ImageBackground, KeyboardAvoidingView, Platform, Pressable, StatusBar, StyleSheet, Text, TextInput, useColorScheme, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
+
+
+
 export default function Index() {
 
     const colorScheme = useColorScheme();
     const { height, width } = useWindowDimensions();
     const [isDark, setIsDark] = useState(colorScheme === 'dark');
     const [searchQuery, setSearchQuery] = useState('');
-    const [newNote,setNewNote] = useState(false)
+    const [showNote, setShowNote] = useState(true)
+
+    const [title,setTitle] = useState("")
+    const [desc,setDesc] = useState("")
 
 
     const colors = {
@@ -89,8 +95,9 @@ export default function Index() {
   ];
 
   return (
-    <SafeAreaView style={[styles.body, { backgroundColor: theme.background }]}>
-      
+    <>
+     { showNote ?     (<SafeAreaView style={[styles.body, { backgroundColor: theme.background }]}>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
       //Header
       <View style={styles.header}>
           //Leftside
@@ -131,6 +138,7 @@ export default function Index() {
         renderItem={({item}) => (
           <Pressable 
             style={[styles.noteCard, {backgroundColor: theme.card, borderColor: theme.border}]}
+            onPress={()=>setShowNote(!showNote)}
           >
             //Leftside Content
             <View style={styles.noteDetails}>
@@ -164,12 +172,72 @@ export default function Index() {
           </Pressable>
         )}
       ></FlatList>
+      <Text style={{color: theme.textTertiary,textAlign:"center", fontSize:12, paddingVertical:2}}>
+        {width} x {height}
+      </Text>
+    </SafeAreaView>) : 
+    (
+      <SafeAreaView style={[styles.body, { backgroundColor: theme.background }]}>
+      <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
+      
+      //Top Header
+      <View style={styles.noteHeader}>
+        <Pressable style={{}} onPress={()=>setShowNote(!showNote)}>
+            <Ionicons 
+              name={'arrow-back'} 
+              size={20} 
+              color={theme.text} 
+            />
+          </Pressable>
+        <Pressable style={{}} onPress={()=>setShowNote(!showNote)}>
+            <Text style={[styles.savebtn,{color: theme.textTertiary}]}>Save</Text>
+          </Pressable>
+      </View>
 
-    </SafeAreaView>
+      <View>
+        <ImageBackground source={{uri:notesData[0].banner}} resizeMode="cover" style={{}}/>
+      </View>
+      
+      <View>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios'? 'padding' : 'height'}>
+          <TextInput 
+          placeholder='Title'
+          value={title}
+          onChangeText={setTitle}
+          placeholderTextColor={theme.textSecondary}
+          />
+          </KeyboardAvoidingView>
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios'? 'padding' : 'height'}>
+          <TextInput 
+          placeholder='Description'
+          value={desc}
+          onChangeText={setDesc}
+          placeholderTextColor={theme.textSecondary}
+          />
+          </KeyboardAvoidingView>
+      </View>
+      </SafeAreaView>) }
+    </>
   );
 }
 
 const styles = StyleSheet.create({
+  //Different Page
+
+  savebtn:{
+    paddingHorizontal:12,
+    paddingVertical: 6,
+    fontSize:16,
+    borderRadius:4
+  },
+
+  noteHeader:{
+    flexDirection:"row",
+    justifyContent:"space-between",
+    alignItems: "center"
+  },
+
+  //Show all Notes
   body:{
     flex: 1,
     backgroundColor: '#ffffff',
@@ -263,4 +331,5 @@ const styles = StyleSheet.create({
     height: 80,
     borderRadius: 8,
   },
+
 })
