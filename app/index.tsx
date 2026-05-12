@@ -4,8 +4,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
 
-
-
 export default function Index() {
 
     const colorScheme = useColorScheme();
@@ -177,45 +175,45 @@ export default function Index() {
       </Text>
     </SafeAreaView>) : 
     (
+      //Second Screen
       <SafeAreaView style={[styles.body, { backgroundColor: theme.background }]}>
       <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
       
       //Top Header
-      <View style={styles.noteHeader}>
-        <Pressable style={{}} onPress={()=>setShowNote(!showNote)}>
+      <View style={[styles.noteHeader, { paddingVertical: 12, marginBottom: 16}]}>
+        <Pressable style={[styles.backBtn, {backgroundColor: theme.surface}]} onPress={()=>setShowNote(!showNote)}>
             <Ionicons 
               name={'arrow-back'} 
               size={20} 
               color={theme.text} 
             />
           </Pressable>
-        <Pressable style={{}} onPress={()=>setShowNote(!showNote)}>
-            <Text style={[styles.savebtn,{color: theme.textTertiary}]}>Save</Text>
+        <Pressable style={[styles.savebtn, {backgroundColor: theme.card, borderColor: theme.border}]} onPress={()=>setShowNote(!showNote)}>
+            <Text style={[{color: theme.text, fontWeight: '600'}]}>Save</Text>
           </Pressable>
       </View>
 
-      <View>
-        <ImageBackground source={{uri:notesData[0].banner}} resizeMode="cover" style={{}}/>
+      <View style={styles.bannerContainer}>
+        <ImageBackground source={{uri:notesData[0].banner}} resizeMode="cover" style={styles.imageBanner}/>
       </View>
       
-      <View>
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios'? 'padding' : 'height'}>
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios'? 'padding' : 'height'} style={{flex: 1, paddingHorizontal: 1}}>
           <TextInput 
-          placeholder='Title'
+          placeholder='Morning Workout Plan'
           value={title}
           onChangeText={setTitle}
           placeholderTextColor={theme.textSecondary}
+          style={[styles.titleInput, {color: theme.text, borderColor: theme.border, backgroundColor: theme.surface}]}
           />
-          </KeyboardAvoidingView>
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios'? 'padding' : 'height'}>
           <TextInput 
-          placeholder='Description'
+          placeholder='Completed 30 minutes of cardio..'
           value={desc}
           onChangeText={setDesc}
           placeholderTextColor={theme.textSecondary}
+          style={[styles.descInput, {color: theme.text, borderColor: theme.border, backgroundColor: theme.surface}]}
+          multiline
           />
-          </KeyboardAvoidingView>
-      </View>
+      </KeyboardAvoidingView>
       </SafeAreaView>) }
     </>
   );
@@ -223,12 +221,53 @@ export default function Index() {
 
 const styles = StyleSheet.create({
   //Different Page
+  backBtn:{
+    width: 40,
+    height: 40,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 
   savebtn:{
-    paddingHorizontal:12,
-    paddingVertical: 6,
-    fontSize:16,
-    borderRadius:4
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    fontSize: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+  },
+
+  bannerContainer:{
+    width: '100%',
+    height: 220,
+    marginBottom: 20,
+  },
+
+  imageBanner:{
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  titleInput:{
+    fontSize: 24,
+    fontWeight: '700',
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    marginBottom: 16,
+  },
+
+  descInput:{
+    fontSize: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 12,
+    borderRadius: 8,
+    borderWidth: 1,
+    textAlignVertical: 'top',
+    minHeight: 150,
   },
 
   noteHeader:{
